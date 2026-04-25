@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RKL — Rich Kids on LSD</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Special+Elite&family=Share+Tech+Mono&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0d0b09;
+  --paper: #e8e0cc;
+  --red: #c01020;
+  --yellow: #f4c000;
+  --ink: #1a1208;
+  --grey: #1c1a16;
+  --mid: #2e2a22;
+  --aged: #d4c8a8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--paper); font-family: 'Special Elite', serif; overflow-x: hidden; cursor: crosshair; }
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E"); opacity: 0.6; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 800; display: flex; justify-content: space-between; align-items: center; padding: 0 32px; height: 54px; background: var(--black); border-bottom: 3px solid var(--red); }
+.nav-logo { font-family: 'Bangers', cursive; font-size: 2rem; letter-spacing: 0.12em; color: var(--yellow); text-decoration: none; }
+nav ul { list-style: none; display: flex; gap: 28px; }
+nav ul a { font-family: 'Share Tech Mono', monospace; color: var(--paper); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.15s; }
+nav ul a:hover { color: var(--yellow); }
+
+#hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 80px 60px 60px; position: relative; overflow: hidden; gap: 40px; }
+#hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(200,16,32,0.22) 1.2px, transparent 1.2px); background-size: 20px 20px; animation: dotshift 30s linear infinite; }
+#hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(13,11,9,0.1) 0%, rgba(13,11,9,0.85) 80%); }
+@keyframes dotshift { to { background-position: 20px 20px; } }
+.hero-left, .hero-right { position: relative; z-index: 2; }
+.hero-eyebrow { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; letter-spacing: 0.3em; color: var(--red); text-transform: uppercase; margin-bottom: 16px; animation: fadein 1s ease both; }
+.hero-title { font-family: 'Bangers', cursive; font-size: clamp(5rem, 12vw, 10rem); line-height: 0.88; letter-spacing: 0.06em; text-transform: uppercase; animation: slidein 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+.hero-title .r { color: var(--red); }
+.hero-title .k { color: var(--yellow); text-shadow: 2px 2px 0 rgba(0,0,0,0.5); }
+.hero-title .l { color: var(--paper); }
+.hero-full { font-family: 'Bangers', cursive; font-size: clamp(1rem, 2.5vw, 1.8rem); letter-spacing: 0.18em; color: var(--aged); text-transform: uppercase; margin-top: 10px; animation: fadein 1s 0.2s ease both; }
+.hero-desc { margin-top: 22px; font-size: 0.9rem; line-height: 1.75; color: rgba(232,224,204,0.7); max-width: 420px; animation: fadein 1s 0.4s ease both; }
+.hero-right { display: flex; justify-content: center; align-items: center; animation: fadein 1s 0.3s ease both; }
+.beanie-wrap { position: relative; width: clamp(220px, 30vw, 380px); }
+.beanie-wrap svg { width: 100%; height: auto; filter: drop-shadow(0 0 40px rgba(200,16,32,0.35)); animation: float 5s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+.beanie-credit { font-family: 'Share Tech Mono', monospace; font-size: 0.55rem; letter-spacing: 0.15em; color: rgba(232,224,204,0.3); text-transform: uppercase; text-align: center; margin-top: 10px; }
+
+.marquee-wrap { background: var(--red); overflow: hidden; padding: 9px 0; border-top: 2px solid var(--yellow); border-bottom: 2px solid var(--yellow); }
+.marquee-track { display: flex; gap: 48px; width: max-content; animation: marquee 25s linear infinite; }
+.marquee-track span { font-family: 'Bangers', cursive; font-size: 1rem; letter-spacing: 0.18em; color: var(--black); text-transform: uppercase; white-space: nowrap; }
+.dot { color: var(--yellow) !important; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.comic-section { padding: 0; background: var(--paper); color: var(--ink); }
+.panel-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; min-height: 480px; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+.panel { padding: 50px 44px; border-right: 4px solid var(--ink); position: relative; overflow: hidden; }
+.panel:last-child { border-right: none; }
+.panel-bg-dots { background-color: var(--paper); background-image: radial-gradient(circle, rgba(200,16,32,0.12) 1px, transparent 1px); background-size: 14px 14px; }
+.panel-bg-ink { background: var(--ink); color: var(--paper); }
+.panel-label { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; letter-spacing: 0.25em; color: var(--red); text-transform: uppercase; margin-bottom: 10px; }
+.panel-bg-ink .panel-label { color: var(--yellow); }
+.panel-title { font-family: 'Bangers', cursive; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.95; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 24px; color: var(--ink); }
+.panel-bg-ink .panel-title { color: var(--paper); }
+.panel-title em { color: var(--red); font-style: normal; }
+.panel-bg-ink .panel-title em { color: var(--yellow); }
+.panel p { font-size: 0.88rem; line-height: 1.78; color: rgba(26,18,8,0.78); margin-bottom: 14px; }
+.panel-bg-ink p { color: rgba(232,224,204,0.78); }
+.panel p strong { color: var(--red); }
+.panel-bg-ink p strong { color: var(--yellow); }
+.speech-bubble { position: relative; background: var(--yellow); color: var(--ink); padding: 14px 18px; margin-top: 20px; border: 3px solid var(--ink); font-family: 'Permanent Marker', cursive; font-size: 0.85rem; line-height: 1.4; max-width: 320px; }
+.speech-bubble::after { content: ''; position: absolute; bottom: -18px; left: 24px; border: 9px solid transparent; border-top-color: var(--ink); }
+.speech-bubble::before { content: ''; position: absolute; bottom: -12px; left: 26px; border: 7px solid transparent; border-top-color: var(--yellow); z-index: 1; }
+
+.fact-strip { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--ink); border-top: 3px solid var(--yellow); border-bottom: 3px solid var(--yellow); }
+.fact-item { padding: 24px 20px; border-right: 1px solid #2e2a22; text-align: center; }
+.fact-item:last-child { border-right: none; }
+.fact-num { font-family: 'Bangers', cursive; font-size: 2.4rem; color: var(--yellow); letter-spacing: 0.04em; line-height: 1; }
+.fact-lbl { font-family: 'Share Tech Mono', monospace; font-size: 0.58rem; letter-spacing: 0.16em; color: rgba(232,224,204,0.45); text-transform: uppercase; margin-top: 4px; }
+
+#footage { background: var(--grey); padding: 72px 44px; }
+.section-label { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; letter-spacing: 0.28em; color: var(--red); text-transform: uppercase; margin-bottom: 10px; }
+.section-title { font-family: 'Bangers', cursive; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.95; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 36px; color: var(--paper); }
+.section-title em { color: var(--yellow); font-style: normal; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.video-card { background: var(--black); border: 2px solid var(--mid); overflow: hidden; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; }
+.video-card:hover { transform: translate(-4px, -4px); border-color: var(--red); box-shadow: 5px 5px 0 var(--red); }
+.video-placeholder { width: 100%; aspect-ratio: 16/9; background: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background-image: radial-gradient(circle, rgba(200,16,32,0.08) 1px, transparent 1px); background-size: 16px 16px; }
+.play-icon { width: 48px; height: 48px; background: var(--red); clip-path: polygon(15% 0%, 100% 50%, 15% 100%); opacity: 0.7; transition: opacity 0.2s, transform 0.2s; }
+.video-card:hover .play-icon { opacity: 1; transform: scale(1.12); }
+.placeholder-txt { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; color: rgba(232,224,204,0.25); text-transform: uppercase; }
+.video-meta { padding: 14px 16px; border-top: 1px solid var(--mid); }
+.v-title { font-family: 'Bangers', cursive; font-size: 1rem; color: var(--paper); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+.v-date { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; color: var(--red); letter-spacing: 0.14em; text-transform: uppercase; }
+
+#discography { background: var(--paper); color: var(--ink); padding: 72px 44px; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+#discography .section-label { color: var(--red); }
+#discography .section-title { color: var(--ink); }
+.disco-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 3px; border: 3px solid var(--ink); }
+.album-card { background: var(--aged); border: 1px solid rgba(26,18,8,0.2); padding: 22px 20px; position: relative; overflow: hidden; transition: background 0.15s, transform 0.15s; }
+.album-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--red); }
+.album-card:hover { background: #fff7e0; transform: scale(1.01); z-index: 2; }
+.album-year { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; color: var(--red); text-transform: uppercase; margin-bottom: 8px; }
+.album-title { font-family: 'Bangers', cursive; font-size: 1.2rem; color: var(--ink); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; line-height: 1.15; }
+.album-lbl { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; color: rgba(26,18,8,0.42); text-transform: uppercase; }
+.album-note { margin-top: 8px; font-size: 0.72rem; color: rgba(26,18,8,0.55); line-height: 1.5; font-style: italic; }
+
+.comic-callout { background: var(--red); color: var(--paper); padding: 28px 44px; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.callout-icon { font-family: 'Bangers', cursive; font-size: 4rem; color: var(--yellow); letter-spacing: 0.08em; flex-shrink: 0; line-height: 1; text-shadow: 3px 3px 0 rgba(0,0,0,0.3); }
+.callout-text h3 { font-family: 'Bangers', cursive; font-size: 1.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--yellow); margin-bottom: 6px; }
+.callout-text p { font-size: 0.85rem; line-height: 1.65; color: rgba(232,224,204,0.85); max-width: 600px; }
+
+#history { background: var(--black); padding: 72px 44px; }
+.timeline { position: relative; padding-left: 36px; max-width: 780px; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--red) 0%, var(--yellow) 50%, var(--red) 100%); }
+.tl-item { position: relative; margin-bottom: 44px; padding-left: 24px; }
+.tl-item::before { content: ''; position: absolute; left: -41px; top: 7px; width: 12px; height: 12px; background: var(--red); border: 3px solid var(--black); transform: rotate(45deg); }
+.tl-year { font-family: 'Bangers', cursive; font-size: 1.6rem; color: var(--yellow); letter-spacing: 0.08em; margin-bottom: 6px; }
+.tl-text { font-size: 0.88rem; line-height: 1.72; color: rgba(232,224,204,0.72); }
+
+#members { background: var(--grey); padding: 72px 44px; border-top: 3px solid var(--mid); }
+.members-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 3px; }
+.member-card { background: var(--black); border: 2px solid var(--mid); padding: 26px 18px; text-align: center; transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden; }
+.member-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--red); transform: scaleX(0); transition: transform 0.2s; }
+.member-card:hover { border-color: rgba(200,16,32,0.5); transform: translateY(-4px); }
+.member-card:hover::after { transform: scaleX(1); }
+.member-icon { font-size: 1.8rem; margin-bottom: 12px; }
+.member-name { font-family: 'Bangers', cursive; font-size: 1.05rem; color: var(--paper); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.member-role { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; color: var(--yellow); text-transform: uppercase; }
+.member-era { font-family: 'Share Tech Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em; color: rgba(232,224,204,0.28); text-transform: uppercase; margin-top: 6px; }
+
+#artist { background: var(--ink); color: var(--paper); padding: 72px 44px; border-top: 4px solid var(--yellow); border-bottom: 4px solid var(--yellow); display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.artist-text p { font-size: 0.9rem; line-height: 1.75; color: rgba(232,224,204,0.75); margin-bottom: 16px; }
+.artist-text p strong { color: var(--yellow); }
+.artist-works { display: flex; flex-direction: column; gap: 14px; padding-top: 42px; }
+.work-item { display: flex; gap: 16px; align-items: flex-start; border-left: 3px solid var(--yellow); padding-left: 16px; }
+.work-year { font-family: 'Bangers', cursive; font-size: 1.1rem; color: var(--yellow); letter-spacing: 0.06em; min-width: 60px; }
+.work-title { font-family: 'Special Elite', serif; font-size: 0.82rem; color: rgba(232,224,204,0.8); line-height: 1.5; }
+
+footer { background: var(--black); border-top: 3px solid var(--red); padding: 48px 44px 36px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.footer-logo { font-family: 'Bangers', cursive; font-size: 3.5rem; letter-spacing: 0.12em; color: var(--yellow); }
+.footer-logo span { color: var(--red); }
+.footer-links { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+.footer-links a { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; color: rgba(232,224,204,0.45); text-decoration: none; text-transform: uppercase; transition: color 0.15s; }
+.footer-links a:hover { color: var(--yellow); }
+footer p { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; color: rgba(232,224,204,0.22); text-transform: uppercase; line-height: 2; }
+
+.torn { width: 100%; height: 36px; background: var(--red); clip-path: polygon(0 40%,2% 5%,5% 55%,8% 8%,11% 50%,14% 10%,17% 55%,20% 5%,23% 48%,26% 10%,29% 52%,32% 8%,35% 50%,38% 12%,41% 55%,44% 8%,47% 50%,50% 5%,53% 48%,56% 12%,59% 52%,62% 8%,65% 50%,68% 10%,71% 55%,74% 8%,77% 48%,80% 12%,83% 52%,86% 8%,89% 50%,92% 10%,95% 55%,98% 8%,100% 42%,100% 100%,0 100%); }
+.torn.up { transform: rotate(180deg); }
+.torn.yellow { background: var(--yellow); }
+
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slidein { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 800px) {
+  #hero { grid-template-columns: 1fr; padding: 90px 28px 48px; }
+  .hero-right { display: none; }
+  .panel-grid { grid-template-columns: 1fr; }
+  #artist { grid-template-columns: 1fr; gap: 40px; }
+  .fact-strip { grid-template-columns: repeat(3, 1fr); }
+  nav ul { gap: 14px; }
+  nav ul a { font-size: 0.65rem; letter-spacing: 0.1em; }
+  #footage, #discography, #history, #members, #artist { padding: 56px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">RKL</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#footage">Live</a></li>
+    <li><a href="#discography">Records</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#artist">Dan Sites</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Montecito, CA · Est. 1982</p>
+    <h1 class="hero-title"><span class="r">R</span><span class="k">K</span><span class="l">L</span></h1>
+    <p class="hero-full">Rich Kids on LSD</p>
+    <p class="hero-desc">Fast. Raw. Technically brutal.<br>Nardcore legends. Skate punk forebears.<br>Eternally uncontrollable.</p>
+  </div>
+
+  <div class="hero-right">
+    <div class="beanie-wrap">
+      <!-- Beanie Boy SVG — inspired by original character by Bomer Manzullo & Dan Sites, 1983 -->
+      <svg viewBox="0 0 280 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- BEANIE HAT -->
+        <rect x="90" y="58" width="100" height="28" rx="5" fill="#c01020"/>
+        <ellipse cx="140" cy="86" rx="54" ry="10" fill="#a00e1a"/>
+        <circle cx="140" cy="48" r="16" fill="#c01020"/>
+        <circle cx="140" cy="32" r="10" fill="#f4c000"/>
+        <rect x="90" y="74" width="100" height="6" rx="2" fill="#f4c000" opacity="0.6"/>
+        <!-- HEAD -->
+        <ellipse cx="140" cy="128" rx="56" ry="58" fill="#e8e0cc"/>
+        <ellipse cx="140" cy="128" rx="56" ry="58" stroke="#0d0b09" stroke-width="3.5"/>
+        <!-- EYES -->
+        <ellipse cx="118" cy="122" rx="11" ry="12" fill="white" stroke="#0d0b09" stroke-width="2"/>
+        <ellipse cx="162" cy="122" rx="11" ry="12" fill="white" stroke="#0d0b09" stroke-width="2"/>
+        <circle cx="120" cy="124" r="7" fill="#0d0b09"/>
+        <circle cx="164" cy="124" r="7" fill="#0d0b09"/>
+        <circle cx="122" cy="121" r="2.5" fill="white"/>
+        <circle cx="166" cy="121" r="2.5" fill="white"/>
+        <!-- EYEBROWS -->
+        <path d="M107 108 Q118 100 129 108" stroke="#0d0b09" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M151 108 Q162 100 173 108" stroke="#0d0b09" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- NOSE -->
+        <ellipse cx="140" cy="140" rx="5" ry="4" fill="#c8a08a"/>
+        <!-- MOUTH / GRIN -->
+        <path d="M116 154 Q140 170 164 154" stroke="#0d0b09" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M116 154 Q140 170 164 154 L164 162 Q140 178 116 162 Z" fill="#c01020" opacity="0.7"/>
+        <rect x="124" y="154" width="11" height="9" rx="1" fill="white"/>
+        <rect x="137" y="154" width="11" height="9" rx="1" fill="white"/>
+        <rect x="150" y="154" width="11" height="9" rx="1" fill="white"/>
+        <!-- NECK -->
+        <rect x="120" y="180" width="40" height="24" rx="5" fill="#e8e0cc" stroke="#0d0b09" stroke-width="2.5"/>
+        <!-- JACKET BODY -->
+        <path d="M64 270 Q68 198 140 196 Q212 198 216 270 L220 350 H60 Z" fill="#1a1208" stroke="#0d0b09" stroke-width="3"/>
+        <!-- LAPELS -->
+        <path d="M140 196 L104 242 L128 196 Z" fill="#c01020" stroke="#0d0b09" stroke-width="2"/>
+        <path d="M140 196 L176 242 L152 196 Z" fill="#c01020" stroke="#0d0b09" stroke-width="2"/>
+        <!-- RKL PATCH -->
+        <rect x="78" y="228" width="42" height="26" rx="3" fill="#f4c000" stroke="#0d0b09" stroke-width="1.5"/>
+        <text x="99" y="245" font-family="Impact,sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#0d0b09">RKL</text>
+        <!-- LEFT ARM raised fist -->
+        <path d="M68 218 Q28 226 18 194" stroke="#1a1208" stroke-width="30" stroke-linecap="round" fill="none"/>
+        <ellipse cx="20" cy="182" rx="22" ry="19" fill="#e8e0cc" stroke="#0d0b09" stroke-width="3"/>
+        <line x1="8" y1="174" x2="32" y2="174" stroke="#0d0b09" stroke-width="1.5" opacity="0.35"/>
+        <line x1="6" y1="182" x2="34" y2="182" stroke="#0d0b09" stroke-width="1.5" opacity="0.35"/>
+        <!-- RIGHT ARM holding beer -->
+        <path d="M212 218 Q252 224 260 246" stroke="#1a1208" stroke-width="30" stroke-linecap="round" fill="none"/>
+        <!-- BEER -->
+        <rect x="248" y="238" width="28" height="44" rx="5" fill="#f4c000" stroke="#0d0b09" stroke-width="2.5"/>
+        <rect x="248" y="244" width="28" height="6" fill="#c01020"/>
+        <rect x="250" y="252" width="24" height="14" rx="2" fill="white" opacity="0.3"/>
+        <text x="262" y="274" font-family="Impact,sans-serif" font-size="7" text-anchor="middle" fill="#0d0b09" font-weight="bold">BEER</text>
+        <!-- LEGS -->
+        <rect x="90" y="346" width="38" height="50" rx="9" fill="#0d0b09" stroke="#111" stroke-width="2"/>
+        <rect x="152" y="346" width="38" height="50" rx="9" fill="#0d0b09" stroke="#111" stroke-width="2"/>
+        <!-- SHOES -->
+        <ellipse cx="109" cy="396" rx="24" ry="11" fill="#111"/>
+        <ellipse cx="171" cy="396" rx="24" ry="11" fill="#111"/>
+        <!-- SPEED LINES -->
+        <line x1="50" y1="118" x2="8" y2="104" stroke="#c01020" stroke-width="2" opacity="0.35"/>
+        <line x1="48" y1="136" x2="4" y2="130" stroke="#c01020" stroke-width="1.5" opacity="0.25"/>
+        <line x1="230" y1="118" x2="274" y2="104" stroke="#c01020" stroke-width="2" opacity="0.35"/>
+        <line x1="232" y1="136" x2="278" y2="130" stroke="#c01020" stroke-width="1.5" opacity="0.25"/>
+      </svg>
+      <p class="beanie-credit">Beanie Boy — Character by Bomer Manzullo &amp; Dan Sites, 1983</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Keep Laughing</span><span class="dot">✦</span><span>Rock N Roll Nightmare</span><span class="dot">✦</span><span>Riches to Rags</span><span class="dot">✦</span><span>Nardcore</span><span class="dot">✦</span><span>Santa Barbara</span><span class="dot">✦</span><span>Skate Punk Originators</span><span class="dot">✦</span><span>Jason Sears</span><span class="dot">✦</span><span>Bomer Manzullo</span><span class="dot">✦</span><span>Dan Sites</span><span class="dot">✦</span><span>Chris Rest</span><span class="dot">✦</span>
+    <span>Keep Laughing</span><span class="dot">✦</span><span>Rock N Roll Nightmare</span><span class="dot">✦</span><span>Riches to Rags</span><span class="dot">✦</span><span>Nardcore</span><span class="dot">✦</span><span>Santa Barbara</span><span class="dot">✦</span><span>Skate Punk Originators</span><span class="dot">✦</span><span>Jason Sears</span><span class="dot">✦</span><span>Bomer Manzullo</span><span class="dot">✦</span><span>Dan Sites</span><span class="dot">✦</span><span>Chris Rest</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT — comic panel layout -->
+<div id="about" class="comic-section">
+  <div class="panel-grid">
+    <div class="panel panel-bg-dots">
+      <p class="panel-label">The Band</p>
+      <h2 class="panel-title">Who The Hell<br>Is <em>RKL?</em></h2>
+      <p><strong>Rich Kids on LSD</strong> crawled out of Montecito, CA in 1982 — a suburb of Santa Barbara with no business producing a hardcore band this ferocious. They became one of the most technically accomplished and wildly dangerous groups to ever emerge from the West Coast punk scene.</p>
+      <p>The name? A heckler at their first party sneered they'd never amount to anything. They put it on the flyer. It stuck. Closely associated with the <strong>Nardcore</strong> movement out of nearby Oxnard, RKL pushed past raw hardcore into thrash tempos, progressive structures, and a live voltage so uncontrollable that a club owner in Goleta once deployed tear gas to stop the mosh pit.</p>
+      <p>Cited by <strong>Foo Fighters' Chris Shiflett</strong> as his hometown pride band. Referenced by NOFX. Covered by 23 artists on a tribute record. Their legacy outlasted the tragedy that claimed three of their own.</p>
+      <div class="speech-bubble">
+        "Those kids will never be anything — they're just a bunch of rich kids on LSD."<br><br>— Some guy. 1982. Wrong.
+      </div>
+    </div>
+    <div class="panel panel-bg-ink">
+      <p class="panel-label">Formation</p>
+      <h2 class="panel-title">The <em>Origin</em></h2>
+      <p><strong>Chris Rest</strong> and drummer <strong>Bomer Manzullo</strong> started playing together as kids. Jason Sears was recruited as vocalist. A young <strong>Joey Cape</strong> (future Lagwagon) briefly played second guitar before the lineup stabilized.</p>
+      <p>The Beanie Boy mascot was born in 1983 — during a tattoo session, Bomer drew something that looked like Cecil from <em>Beany and Cecil</em>. Dan Sites was sitting right there drawing a show flyer and sketched the jumping beanie figure on the spot. Icon born.</p>
+      <p><strong>Barry Ward</strong> joined on guitar in 1985. <strong>Joe Raposo</strong> came on bass in 1986 at age 17 — his parents signed written permission for him to leave the country and tour Europe. RKL was that serious that fast.</p>
+      <p>In 2024, with <strong>Tony Foresta</strong> of Municipal Waste on vocals, RKL is loud again.</p>
+    </div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="fact-strip">
+  <div class="fact-item"><div class="fact-num">1982</div><div class="fact-lbl">Founded</div></div>
+  <div class="fact-item"><div class="fact-num">40+</div><div class="fact-lbl">Years Active</div></div>
+  <div class="fact-item"><div class="fact-num">8</div><div class="fact-lbl">Releases</div></div>
+  <div class="fact-item"><div class="fact-num">23</div><div class="fact-lbl">Tribute Covers</div></div>
+  <div class="fact-item"><div class="fact-num">∞</div><div class="fact-lbl">Beanie Tattoos</div></div>
+  <div class="fact-item"><div class="fact-num">1</div><div class="fact-lbl">Tear Gas Incident</div></div>
+</div>
+
+<!-- FOOTAGE -->
+<section id="footage">
+  <p class="section-label">Concert Archive</p>
+  <h2 class="section-title">Live <em>Footage</em></h2>
+  <div class="video-grid">
+    <!-- To add a real video: replace the video-placeholder div with:
+         <iframe src="https://www.youtube.com/embed/VIDEO_ID" style="width:100%;aspect-ratio:16/9;border:none;" allowfullscreen></iframe>
+         Then update the v-title and v-date text below. -->
+    <!-- 1 -->
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/X6ASEoBu8b0" style="width:100%;aspect-ratio:16/9;border:none;display:block;" allow="accelerometer; autoplay; encrypted-media; gyroscope" allowfullscreen></iframe>
+      <div class="video-meta"><div class="v-title">Full Live Set — w/ Tony Foresta</div><div class="v-date">Backstage · München, Germany · Mar 2025</div></div>
+    </div>
+    <!-- 2 -->
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/Qrrg8ji7v6s" style="width:100%;aspect-ratio:16/9;border:none;display:block;" allow="accelerometer; autoplay; encrypted-media; gyroscope" allowfullscreen></iframe>
+      <div class="video-meta"><div class="v-title">Scab on My Brain / Lies</div><div class="v-date">Punk in the Park · Cow Palace, Daly City · May 2025</div></div>
+    </div>
+    <!-- 3 -->
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/KbN_OmsWl58" style="width:100%;aspect-ratio:16/9;border:none;display:block;" allow="accelerometer; autoplay; encrypted-media; gyroscope" allowfullscreen></iframe>
+      <div class="video-meta"><div class="v-title">Think Positive</div><div class="v-date">Punk in the Park · Cow Palace, Daly City · May 2025</div></div>
+    </div>
+    <!-- 4 -->
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/6SWPcX-Nky0" style="width:100%;aspect-ratio:16/9;border:none;display:block;" allow="accelerometer; autoplay; encrypted-media; gyroscope" allowfullscreen></iframe>
+      <div class="video-meta"><div class="v-title">Live at Club Citta — VHS Transfer</div><div class="v-date">Club Citta · Kawasaki, Japan · 1995</div></div>
+    </div>
+    <!-- 5 -->
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/Y651iQl5Ijo" style="width:100%;aspect-ratio:16/9;border:none;display:block;" allow="accelerometer; autoplay; encrypted-media; gyroscope" allowfullscreen></iframe>
+      <div class="video-meta"><div class="v-title">Live in Eindhoven — Soundboard Sync</div><div class="v-date">De Effenaar · Eindhoven, Holland · 1989</div></div>
+    </div>
+    <!-- 6 -->
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/RjxqM5lPUxo" style="width:100%;aspect-ratio:16/9;border:none;display:block;" allow="accelerometer; autoplay; encrypted-media; gyroscope" allowfullscreen></iframe>
+      <div class="video-meta"><div class="v-title">Blocked Out — Live</div><div class="v-date">Various Venues · Germany · 1989</div></div>
+    </div>
+    <!-- ADD YOUR OWN — copy a card above and paste a YouTube embed ID -->
+    <div class="video-card" style="border-style:dashed;opacity:0.45;">
+      <div class="video-placeholder"><div class="play-icon"></div><span class="placeholder-txt">Your Footage Goes Here</span></div>
+      <div class="video-meta"><div class="v-title">Upload to YouTube, paste ID here</div><div class="v-date">Your Show · Your City · Year</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="torn"></div>
+
+<!-- DISCOGRAPHY -->
+<section id="discography">
+  <p class="section-label">Studio Records &amp; Live Releases</p>
+  <h2 class="section-title">The <em>Wax</em></h2>
+  <div class="disco-grid">
+    <div class="album-card">
+      <div class="album-year">1984</div>
+      <div class="album-title">It's a Beautiful Feeling!</div>
+      <div class="album-lbl">7" EP · Mystic Records</div>
+      <p class="album-note">First Dan Sites artwork. First official Beanie Boy appearance. Bomer recorded with a duct-taped wrist after a skating accident.</p>
+    </div>
+    <div class="album-card">
+      <div class="album-year">1985</div>
+      <div class="album-title">Keep Laughing</div>
+      <div class="album-lbl">LP · Mystic Records</div>
+      <p class="album-note">Debut full-length. Artwork by Dan Sites. Includes "Think Positive," "Ded Teds," "Pothead." Named one of the best skate punk records ever.</p>
+    </div>
+    <div class="album-card">
+      <div class="album-year">1987</div>
+      <div class="album-title">Rock 'n Roll Nightmare</div>
+      <div class="album-lbl">LP · Alchemy Records</div>
+      <p class="album-note">Landmark record. Packaged with Mind Melt #1 — a 32-page comic &amp; lyric book drawn by Dan Sites. Pushes hardcore into progressive/thrash territory.</p>
+    </div>
+    <div class="album-card">
+      <div class="album-year">1989</div>
+      <div class="album-title">Greatest Hits: Double Live in Berlin</div>
+      <div class="album-lbl">Live 2xLP · Destiny Records</div>
+      <p class="album-note">Recorded July 9, 1988 at Quartier Latin, West Berlin. 22 tracks. Cover art: blotter acid pages from Mark McCloud's Institute of Illegal Images.</p>
+    </div>
+    <div class="album-card">
+      <div class="album-year">1993</div>
+      <div class="album-title">Reactivate</div>
+      <div class="album-lbl">LP · Headhunter / Epitaph</div>
+      <p class="album-note">Originally recorded as "Slang." Renamed and released as RKL. Artwork by Dan Sites.</p>
+    </div>
+    <div class="album-card">
+      <div class="album-year">1995</div>
+      <div class="album-title">Riches to Rags</div>
+      <div class="album-lbl">LP · Epitaph Records</div>
+      <p class="album-note">"We're Back We're Pissed" on Punk-O-Rama Vol. 1. First music video — "Betrayed." Featured on Hard Copy. World tour including Japan and Europe.</p>
+    </div>
+    <div class="album-card">
+      <div class="album-year">2022</div>
+      <div class="album-title">Live in a Dive</div>
+      <div class="album-lbl">Live · Fat Wreck Chords</div>
+      <p class="album-note">Complete show at De Effenaar, Eindhoven, Netherlands — May 12, 1989. Fat Wreck's 10th archival live installment.</p>
+    </div>
+    <div class="album-card">
+      <div class="album-year">2025</div>
+      <div class="album-title">All Washed Up But Still Stinkin'</div>
+      <div class="album-lbl">Demos · Lost 90s Epitaph Sessions</div>
+      <p class="album-note">Previously unheard material from the Epitaph era. Archival release for longtime fans and the newly converted.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMIC CALLOUT -->
+<div class="comic-callout">
+  <div class="callout-icon">💥</div>
+  <div class="callout-text">
+    <h3>Mind Melt #1 — The Comic</h3>
+    <p>The original 1987 Alchemy Records pressing of <em>Rock 'n Roll Nightmare</em> came packaged with a 32-page comic and lyric book — titled <strong>Mind Melt #1</strong> — with all artwork and layout by <strong>Dan Sites</strong>. One of the most distinctive artifact-objects in hardcore punk history. Copies surface occasionally on Discogs. If you own one: treasure it.</p>
+  </div>
+</div>
+
+<div class="torn up yellow"></div>
+
+<!-- HISTORY TIMELINE -->
+<section id="history">
+  <p class="section-label">Band History</p>
+  <h2 class="section-title">The <em>Timeline</em></h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-year">1982</div><p class="tl-text">Chris Rest and Bomer Manzullo start playing together in Montecito. Jason Sears joins as vocalist. Joey Cape briefly participates. A heckler gives them their name at their first party. They put it on the flyer.</p></div>
+    <div class="tl-item"><div class="tl-year">1983</div><p class="tl-text">Dan Sites meets the band and creates the Beanie Boy — born during a tattoo session, refined by Sites into the jumping beanie figure that will appear on every RKL release from here forward. He becomes the band's visual soul.</p></div>
+    <div class="tl-item"><div class="tl-year">1984–85</div><p class="tl-text">Debut 7" EP on Mystic Records. Keep Laughing follows in 1985 — instantly hailed as a skate punk landmark. Barry Ward joins on guitar. Bomer recorded the EP with a skateboarding injury, wrist duct-taped by the label owner.</p></div>
+    <div class="tl-item"><div class="tl-year">1986</div><p class="tl-text">The Disastour — a calamitous cross-country run — and label tensions push RKL to Alchemy Records. Joe Raposo joins at 17. His parents sign permission slips for him to tour Europe. RKL was that serious that fast.</p></div>
+    <div class="tl-item"><div class="tl-year">1987</div><p class="tl-text">Rock 'n Roll Nightmare is released with Dan Sites' 32-page Mind Melt #1 comic. A Goleta show erupts so violently the club owner deploys tear gas on the mosh pit. RKL's reputation is sealed.</p></div>
+    <div class="tl-item"><div class="tl-year">1988–89</div><p class="tl-text">European peak. Live in Berlin recorded July 9 at Quartier Latin, West Berlin. The album cover uses blotter acid art from Mark McCloud's legendary collection. RKL is massive in Europe — especially among skaters — in ways they never quite were at home.</p></div>
+    <div class="tl-item"><div class="tl-year">1993–95</div><p class="tl-text">Reactivate on Epitaph. Riches to Rags follows in 1995 — most commercially supported record. "We're Back We're Pissed" leads Punk-O-Rama Vol. 1. They tour Japan and Europe. Hard Copy does a segment about the band and LSD.</p></div>
+    <div class="tl-item"><div class="tl-year">2005–2006</div><p class="tl-text">Three devastating losses: Derrick Plourde (March 2005), Bomer Manzullo (December 2005), Jason Sears (January 2006). NOFX memorializes all three in "Doornails." The future of RKL is uncertain for years.</p></div>
+    <div class="tl-item"><div class="tl-year">2022–24</div><p class="tl-text">Fat Wreck releases Live in a Dive. Then the 2024 reformation: Dave Raun, Chris Rest, Joe Raposo, and Barry Ward return with Municipal Waste vocalist Tony Foresta. European run through Germany, Belgium, and the Netherlands.</p></div>
+    <div class="tl-item"><div class="tl-year">2025</div><p class="tl-text">All Washed Up But Still Stinkin' — the lost Epitaph-era demos — released. A documentary, Rock n Roll Nightmare: The Story of RKL, is in production. The band remains active.</p></div>
+  </div>
+</section>
+
+<!-- DAN SITES -->
+<section id="artist" style="background:var(--ink);color:var(--paper);padding:72px 44px;border-top:4px solid var(--yellow);border-bottom:4px solid var(--yellow);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;">
+  <div class="artist-text">
+    <p class="section-label" style="color:var(--yellow);">The Artist Behind the Band</p>
+    <h2 class="section-title" style="color:var(--paper);">Dan <em style="color:var(--red);">Sites</em></h2>
+    <p>Born in Santa Barbara in 1964 and raised on comic books, monster movies, and KISS albums, <strong>Dan Sites</strong> met RKL in 1983 and created one of the most recognizable characters in punk rock history: the Beanie Boy.</p>
+    <p>He illustrated every major RKL release and produced the extraordinary <em>Mind Melt #1</em> — the comic and lyric book packaged inside Rock 'n Roll Nightmare. He lived, drank, worked, and toured with the band through their entire peak era.</p>
+    <p>Through RKL he connected with the whole punk universe. He went on to design the <strong>Fat Wreck Chords logo</strong>, artwork for NOFX and GWAR, and dozens of covers and shirts for the most influential labels in punk. Since the mid-90s he has lived in <strong>Barcelona, Spain</strong> — artist, pirate, zero real jobs.</p>
+  </div>
+  <div class="artist-works">
+    <p class="section-label" style="color:var(--yellow);margin-bottom:16px;">Selected Works for RKL</p>
+    <div class="work-item"><div class="work-year">1984</div><div class="work-title">It's a Beautiful Feeling! EP — all artwork &amp; first Beanie Boy appearance</div></div>
+    <div class="work-item"><div class="work-year">1985</div><div class="work-title">Keep Laughing LP — full album artwork and illustrations</div></div>
+    <div class="work-item"><div class="work-year">1987</div><div class="work-title">Rock 'n Roll Nightmare — album artwork + Mind Melt #1 (32-page comic &amp; lyric book)</div></div>
+    <div class="work-item"><div class="work-year">1993</div><div class="work-title">Reactivate — album artwork</div></div>
+    <div class="work-item"><div class="work-year">ongoing</div><div class="work-title">Tour flyers, t-shirt designs, merchandise artwork spanning four decades</div></div>
+    <div class="work-item" style="border-left-color:var(--red);">
+      <div class="work-year" style="color:var(--red);">+</div>
+      <div class="work-title">Fat Wreck Chords logo · NOFX artwork · GWAR artwork · and more</div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERS -->
+<section id="members" style="background:var(--grey);padding:72px 44px;">
+  <p class="section-label">Past &amp; Present Lineup</p>
+  <h2 class="section-title">The <em>Crew</em></h2>
+  <div class="members-grid">
+    <div class="member-card"><div class="member-icon">🎤</div><div class="member-name">Jason Sears</div><div class="member-role">Vocals</div><div class="member-era">1982 – 2006 · R.I.P.</div></div>
+    <div class="member-card"><div class="member-icon">🎸</div><div class="member-name">Chris Rest</div><div class="member-role">Guitar</div><div class="member-era">1982 – Present</div></div>
+    <div class="member-card"><div class="member-icon">🥁</div><div class="member-name">Richard "Bomer" Manzullo</div><div class="member-role">Drums / Guitar</div><div class="member-era">1982 – 2005 · R.I.P.</div></div>
+    <div class="member-card"><div class="member-icon">🎸</div><div class="member-name">Barry "D'Live" Ward</div><div class="member-role">Guitar</div><div class="member-era">1985 – Present</div></div>
+    <div class="member-card"><div class="member-icon">🎸</div><div class="member-name">Joe Raposo</div><div class="member-role">Bass</div><div class="member-era">1986 – Present</div></div>
+    <div class="member-card"><div class="member-icon">🥁</div><div class="member-name">Dave Raun</div><div class="member-role">Drums</div><div class="member-era">1993 – Present</div></div>
+    <div class="member-card"><div class="member-icon">🥁</div><div class="member-name">Derrick Plourde</div><div class="member-role">Drums</div><div class="member-era">2002 · R.I.P.</div></div>
+    <div class="member-card"><div class="member-icon">🎤</div><div class="member-name">Tony Foresta</div><div class="member-role">Vocals</div><div class="member-era">2024 – Present</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><span>R</span>K<span>L</span></div>
+  <div class="footer-links">
+    <a href="https://richkidsonlsd.bandcamp.com" target="_blank">Bandcamp</a>
+    <a href="https://www.wiredtourbooking.com/rich-kids-on-lsd" target="_blank">Booking</a>
+    <a href="https://en.wikipedia.org/wiki/Rich_Kids_on_LSD" target="_blank">Wikipedia</a>
+    <a href="https://www.last.fm/music/Rich+Kids+on+LSD" target="_blank">Last.fm</a>
+    <a href="https://www.discogs.com/artist/321794-Rich-Kids-On-LSD" target="_blank">Discogs</a>
+  </div>
+  <p>
+    Rich Kids on LSD · Montecito / Santa Barbara, CA · 1982 – Forever<br>
+    Beanie Boy character © Bomer Manzullo &amp; Dan Sites, 1983. All artwork © Dan Sites &amp; RKL.<br>
+    Fan site. Concert footage property of respective contributors.<br>
+    In memory of Jason Sears · Richard "Bomer" Manzullo · Derrick Plourde
+  </p>
+</footer>
+
+</body>
+</html>
